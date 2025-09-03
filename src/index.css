@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/* Reset nhẹ */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+}
+
+/* Theme variables (auto theo OS) */
+:root {
+  /* LIGHT (default) */
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --fg: #0f172a;
+  --primary: #2563eb;
+  --marked: #16a34a;
+  --cell: #ffffff;
+  --cell-hover: #f5f7fb;
+  --cell-out: #f3f4f6;
+  --border: #e5e7eb;
+  --btn: #eef2f7;
+  --btn-hover: #e5eaf2;
+  --shadow: 0 8px 24px rgba(2, 6, 23, .06);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f7fb;
+    --panel: #ffffff;
+    --muted: #6b7280;
+    --fg: #0f172a;
+    --primary: #2563eb;
+    --marked: #16a34a;
+    --cell: #ffffff;
+    --cell-hover: #f5f7fb;
+    --cell-out: #f3f4f6;
+    --border: #e5e7eb;
+    --btn: #eef2f7;
+    --btn-hover: #e5eaf2;
+    --shadow: 0 8px 24px rgba(2, 6, 23, .06);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0f14;
+  --panel: #12181f;
+  --muted: #9aa5b1;
+  --fg: #e5e7eb;
+  --primary: #60a5fa;
+  --marked: #22c55e;
+  --cell: #1b2330;
+  --cell-hover: #222b38;
+  --cell-out: #0f141b;
+  --border: #1f2937;
+  --btn: #242f3d;
+  --btn-hover: #2b3646;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .3);
+}
+
+
+
+/* Layout chính */
+.app {
+  min-height: 100%;
+  background: radial-gradient(1200px 1200px at -10% -10%, rgba(96, 165, 250, .05), transparent),
+    radial-gradient(1200px 1200px at 110% 110%, rgba(34, 197, 94, .06), transparent),
+    var(--bg);
+  color: var(--fg);
+  padding: 40px 16px;
+  display: grid;
+  place-items: start center;
+}
+
+/* Card Calendar */
+.calendar-card {
+  width: min(960px, 96vw);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 18px 18px 24px;
+}
+
+/* Header */
+.cal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cal-title {
+  font-weight: 700;
+  letter-spacing: .2px;
+  margin: 0;
+  flex: 1;
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid var(--border);
+  background: var(--btn);
+  color: var(--fg);
+  padding: 8px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--btn-hover);
+}
+
+.btn-icon {
+  padding: 6px 10px;
+}
+
+/* Weekday row */
+.week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin: 6px 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.week-row span {
+  text-align: center;
+}
+
+/* Grid ngày */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+/* Ô ngày */
+.day {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--cell);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  letter-spacing: .2px;
+  cursor: pointer;
+  transition: transform .08s ease, background .12s ease, border-color .12s ease, box-shadow .12s ease;
+  user-select: none;
+}
+
+/* Ngăn kéo giãn textarea */
+textarea {
+  resize: none;
+}
+
+/* Shadow nhẹ cho thẻ */
+.shadow {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .06);
+}
+
+/* Backdrop modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .4);
+  z-index: 50;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  width: min(900px, 92vw);
+  max-height: 88vh;
+  overflow: auto;
+}
+
+.day:hover {
+  background: var(--cell-hover);
+  transform: translateY(-1px);
+}
+
+.day:active {
+  transform: translateY(0);
+}
+
+/* Trạng thái */
+.day.out {
+  background: var(--cell-out);
+  color: var(--muted);
+}
+
+.day.today {
+  box-shadow: 0 0 0 2px var(--primary) inset;
+}
+
+.day.marked {
+  background: color-mix(in oklab, var(--marked) 22%, transparent);
+  border-color: color-mix(in oklab, var(--marked) 35%, var(--border));
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.dot-marked {
+  background: var(--marked);
+}
+
+.dot-today {
+  background: var(--primary);
+}
